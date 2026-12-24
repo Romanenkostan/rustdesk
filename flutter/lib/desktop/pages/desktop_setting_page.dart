@@ -2637,6 +2637,9 @@ class _AboutState extends State<_About> {
         'myId': myId
       };
     }(), hasData: (data) {
+      const revision = String.fromEnvironment('INTRUVIS_REVISION',
+          defaultValue: 'development');
+      const repository = 'https://github.com/Romanenkostan/rustdesk';
       final license = data['license'].toString();
       final version = data['version'].toString();
       final buildDate = data['buildDate'].toString();
@@ -2646,7 +2649,7 @@ class _AboutState extends State<_About> {
       final scrollController = ScrollController();
       return SingleChildScrollView(
         controller: scrollController,
-        child: _Card(title: translate('About RustDesk'), children: [
+        child: _Card(title: isWindows ? 'About Intruvis Remote' : translate('About RustDesk'), children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -2666,7 +2669,26 @@ class _AboutState extends State<_About> {
               SelectionArea(
                   child: Text('${translate('ID')}: $myId')
                       .marginSymmetric(vertical: 4.0)),
-              InkWell(
+              if (isWindows) ...[
+                const Text('Intruvis Systems Inc. - Based on RustDesk'),
+                TextButton(
+                  onPressed: () => launchUrlString(
+                      'https://www.gnu.org/licenses/agpl-3.0.html'),
+                  child: const Text('GNU Affero General Public License v3'),
+                ),
+                TextButton(
+                  onPressed: () => launchUrlString(revision == 'development'
+                      ? repository
+                      : '$repository/tree/$revision'),
+                  child: const Text('Source code - $revision'),
+                ),
+                TextButton(
+                  onPressed: () => showLicensePage(
+                      context: context, applicationName: 'Intruvis Remote'),
+                  child: const Text('Third-party licenses'),
+                ),
+              ] else
+                InkWell(
                   onTap: () {
                     launchUrlString('https://rustdesk.com/privacy.html');
                   },
@@ -2676,7 +2698,7 @@ class _AboutState extends State<_About> {
                   ).marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://rustdesk.com');
+                    launchUrlString(isWindows ? 'https://intruvis.com' : 'https://rustdesk.com');
                   },
                   child: Text(
                     translate('Website'),

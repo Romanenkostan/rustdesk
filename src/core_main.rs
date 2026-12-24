@@ -43,6 +43,10 @@ fn finish_macos_update(result: hbb_common::ResultType<()>) -> Option<CoreMainAct
 /// If it returns [`Some`], the action determines whether to start the UI or report failure.
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn core_main() -> Option<CoreMainAction> {
+    #[cfg(all(windows, feature = "flutter"))]
+    if let Err(err) = crate::intruvis::initialize() {
+        return Some(CoreMainAction::ExitFailure(err));
+    }
     // Before global_init: with drm its is_x11() can read Config (allow-drm-capture), and Config
     // loads from a path named after the custom client's app name. global_init's first two steps
     // run first, for the custom client: its signature check uses libsodium, and the probe child
@@ -56,7 +60,7 @@ pub fn core_main() -> Option<CoreMainAction> {
     if !crate::common::global_init() {
         return None;
     }
-    #[cfg(not(all(target_os = "linux", feature = "drm")))]
+    #[cfg(not(any(all(target_os = "linux", feature = "drm"), all(windows, feature = "flutter"))))]
     crate::load_custom_client();
     #[cfg(windows)]
     if !crate::platform::windows::bootstrap() {
@@ -104,6 +108,10 @@ pub fn core_main() -> Option<CoreMainAction> {
             }
         }
         i += 1;
+    }
+    #[cfg(all(windows, feature = "flutter"))]
+    if args.first().is_some_and(|arg| crate::intruvis::blocked_command(arg)) {
+        return None;
     }
     #[cfg(any(target_os = "linux", target_os = "windows"))]
     if args.is_empty() {
@@ -224,6 +232,7 @@ pub fn core_main() -> Option<CoreMainAction> {
 
         #[cfg(windows)]
         {
+            #[cfg(not(feature = "flutter"))]
             crate::platform::try_remove_temp_update_files();
             hbb_common::config::PeerConfig::preload_peers();
         }

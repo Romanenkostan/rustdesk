@@ -1243,6 +1243,9 @@ pub fn is_rustdesk() -> bool {
 
 #[inline]
 pub fn get_uri_prefix() -> String {
+    if cfg!(all(windows, feature = "flutter")) {
+        return "intruvis-remote://".into();
+    }
     format!("{}://", get_app_name().to_lowercase())
 }
 
@@ -2186,6 +2189,9 @@ pub fn decode64<T: AsRef<[u8]>>(input: T) -> Result<Vec<u8>, base64::DecodeError
 }
 
 pub async fn get_key(sync: bool) -> String {
+    if cfg!(all(windows, feature = "flutter")) {
+        return Config::get_option(keys::OPTION_KEY);
+    }
     #[cfg(windows)]
     if let Ok(lic) = crate::platform::windows::get_license_from_exe_name() {
         if !lic.key.is_empty() {
