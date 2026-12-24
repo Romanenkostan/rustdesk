@@ -24,7 +24,7 @@ class DesktopTabPage extends StatefulWidget {
       DesktopTabController tabController = Get.find<DesktopTabController>();
       tabController.add(TabInfo(
           key: kTabLabelSettingPage,
-          label: kTabLabelSettingPage,
+          label: isWindows && bind.isIncomingOnly() ? 'About' : kTabLabelSettingPage,
           selectedIcon: Icons.build_sharp,
           unselectedIcon: Icons.build_outlined,
           page: DesktopSettingPage(

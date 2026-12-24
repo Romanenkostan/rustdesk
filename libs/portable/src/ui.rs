@@ -3,7 +3,7 @@ use nwg::NativeUi;
 use std::cell::RefCell;
 
 const GIF_DATA: &[u8] = include_bytes!("./res/spin.gif");
-const LABEL_DATA: &[u8] = include_bytes!("./res/label.png");
+const LABEL_DATA: &[u8] = include_bytes!("../../../flutter/assets/icon.png");
 const GIF_SIZE: i32 = 32;
 const BG_COLOR: [u8; 3] = [90, 90, 120];
 const BORDER_COLOR: [u8; 3] = [40, 40, 40];
@@ -17,6 +17,7 @@ pub struct BasicApp {
     bg_image: nwg::ImageFrame,
     gif_image: nwg::ImageFrame,
     label_image: nwg::ImageFrame,
+    logo: nwg::Bitmap,
 
     border_layout: nwg::GridLayout,
     bg_layout: nwg::GridLayout,
@@ -68,7 +69,7 @@ impl BasicApp {
 
 mod basic_app_ui {
     use super::*;
-    use native_windows_gui::{self as nwg, Bitmap};
+    use native_windows_gui as nwg;
     use nwg::{Event, GridLayoutItem};
     use std::cell::RefCell;
     use std::ops::Deref;
@@ -115,10 +116,12 @@ mod basic_app_ui {
                 .background_color(Some(BG_COLOR))
                 .build(&mut data.gif_image)?;
 
+            let logo = data.decoder.from_stream(LABEL_DATA)?.frame(0)?;
+            data.logo = data.decoder.resize_image(&logo, [64, 64])?.as_bitmap()?;
             nwg::ImageFrame::builder()
                 .parent(&data.bg_image)
-                .background_color(Some(BG_COLOR))
-                .bitmap(Some(&Bitmap::from_bin(LABEL_DATA)?))
+                .background_color(Some([255, 255, 255]))
+                .bitmap(Some(&data.logo))
                 .build(&mut data.label_image)?;
 
             nwg::AnimationTimer::builder()
@@ -163,7 +166,7 @@ mod basic_app_ui {
                 .max_column(Some(col_cnt as _))
                 .max_row(Some(row_cnt as _))
                 .child_item(GridLayoutItem::new(&ui.gif_image, 2, 1, 1, 1))
-                .child_item(GridLayoutItem::new(&ui.label_image, 3, 1, 3, 1))
+                .child_item(GridLayoutItem::new(&ui.label_image, 3, 0, 2, 3))
                 .build(&ui.inner_layout)?;
 
             // Events

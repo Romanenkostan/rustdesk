@@ -22,6 +22,7 @@ pub fn initialize() -> ResultType<()> {
                 (keys::OPTION_VERIFICATION_METHOD, "use-temporary-password"),
                 (keys::OPTION_ENABLE_TRUSTED_DEVICES, "N"),
                 (keys::OPTION_ALLOW_AUTO_UPDATE, "N"),
+                ("stop-service", "N"),
             ][..],
         ),
         (
@@ -33,12 +34,16 @@ pub fn initialize() -> ResultType<()> {
             &[
                 (keys::OPTION_DISABLE_CHANGE_PERMANENT_PASSWORD, "Y"),
                 (keys::OPTION_REGISTER_DEVICE, "N"),
+                (keys::OPTION_HIDE_GENERAL_SETTINGS, "Y"),
+                (keys::OPTION_QUIT_BUTTON_TEXT, "End assistance and exit"),
             ],
         ),
         (
             &*config::HARD_SETTINGS,
             &[
                 ("disable-installation", "Y"),
+                ("conn-type", "incoming"),
+                ("disable-settings", "Y"),
                 ("disable-account", "Y"),
                 ("disable-ab", "Y"),
             ],
@@ -55,6 +60,13 @@ pub fn blocked_command(arg: &str) -> bool {
     matches!(
         arg,
         "--install"
+            | "--connect"
+            | "--file-transfer"
+            | "--view-camera"
+            | "--port-forward"
+            | "--terminal"
+            | "--terminal-admin"
+            | "--rdp"
             | "--silent-install"
             | "--after-install"
             | "--before-uninstall"
@@ -79,6 +91,8 @@ mod tests {
             assert!(!super::blocked_command(arg));
         }
         for arg in [
+            "--connect",
+            "--file-transfer",
             "--silent-install",
             "--install-service",
             "--service",

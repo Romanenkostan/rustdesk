@@ -442,6 +442,12 @@ class _DesktopTabState extends State<DesktopTab>
 
   @override
   void onWindowClose() async {
+    if (isWindows && tabType == DesktopTabType.main && bind.isIncomingOnly()) {
+      // The portable host owns the sessions. Closing its IPC also stops the elevation helper.
+      await windowManager.setPreventClose(false);
+      await windowManager.close();
+      return;
+    }
     mainWindowClose() async => await windowManager.hide();
     notMainWindowClose(WindowController windowController) async {
       if (controller.length != 0) {

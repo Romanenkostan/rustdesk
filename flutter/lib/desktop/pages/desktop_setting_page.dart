@@ -280,16 +280,18 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
       backgroundColor: Theme.of(context).colorScheme.background,
       body: _buildBlock(
         children: <Widget>[
-          SizedBox(
-            width: _kTabWidth,
-            child: Column(
-              children: [
-                _header(context),
-                Flexible(child: _listView(tabs: _settingTabs())),
-              ],
+          if (!(isWindows && bind.isIncomingOnly())) ...[
+            SizedBox(
+              width: _kTabWidth,
+              child: Column(
+                children: [
+                  _header(context),
+                  Flexible(child: _listView(tabs: _settingTabs())),
+                ],
+              ),
             ),
-          ),
-          const VerticalDivider(width: 1),
+            const VerticalDivider(width: 1),
+          ],
           Expanded(
             child: Container(
               color: Theme.of(context).scaffoldBackgroundColor,

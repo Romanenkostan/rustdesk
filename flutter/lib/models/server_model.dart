@@ -164,7 +164,9 @@ class ServerModel with ChangeNotifier {
           debugPrint("clients not match!");
           updateClientState(res);
         } else {
-          if (_clients.isEmpty) {
+          if (_clients.isEmpty ||
+              (isWindows && bind.isIncomingOnly() &&
+                  _clients.every((client) => client.disconnected))) {
             hideCmWindow();
             if (_zeroClientLengthCounter++ == 12) {
               // 6 second
@@ -250,7 +252,7 @@ class ServerModel with ChangeNotifier {
     final oldPwdText = _serverPasswd.text;
     if (stopped ||
         verificationMethod == kUsePermanentPassword ||
-        _approveMode == 'click') {
+        (_approveMode == 'click' && !(isWindows && bind.isIncomingOnly()))) {
       _serverPasswd.text = '-';
     } else {
       if (_serverPasswd.text != temporaryPassword &&

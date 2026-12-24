@@ -52,9 +52,10 @@ logs use the Intruvis Remote application name. Portable elevation is temporary.
    Verify an unavailable host or mismatched key prevents registration without
    contacting public RustDesk servers. Close the app and verify access ends.
 
-Retained artwork lives in flutter/windows/runner/resources/app_icon.ico,
-res/icon.ico, flutter/assets/icon.svg and libs/portable/src/res/{label.png,spin.gif}.
-Replace only with approved assets. Review trademark use separately.
+The approved IS artwork lives in flutter/windows/runner/resources/app_icon.ico,
+res/icon.ico and flutter/assets/icon.png. The PNG is also used for the Windows
+tray fallback and extraction screen. The upstream loading animation is retained.
+When changing the portable icon, rebuild the packer resources before packaging.
 
 ## Release and redistribution
 

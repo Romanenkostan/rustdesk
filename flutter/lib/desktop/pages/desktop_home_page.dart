@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:convert';
 
 import 'package:auto_size_text/auto_size_text.dart';
@@ -87,7 +86,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         ),
       Align(
         alignment: Alignment.center,
-        child: loadLogo(),
+        child: isWindows && isIncomingOnly
+            ? Container(
+                margin: const EdgeInsets.only(top: 10),
+                color: Colors.white,
+                child: loadIcon(68),
+              )
+            : loadLogo(),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
@@ -220,7 +225,16 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   ?.color
                                   ?.withOpacity(0.5)),
                         ).marginOnly(top: 5),
-                        buildPopupMenu(context)
+                        if (isWindows && bind.isIncomingOnly())
+                          TextButton(
+                            onPressed: () => DesktopTabPage.onAddSetting(
+                                initialPage: SettingsTabKey.about),
+                            style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero),
+                            child: const Text('About'),
+                          )
+                        else
+                          buildPopupMenu(context)
                       ],
                     ),
                   ),
@@ -292,7 +306,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     RxBool refreshHover = false.obs;
     RxBool editHover = false.obs;
     final textColor = Theme.of(context).textTheme.titleLarge?.color;
-    final showOneTime = model.approveMode != 'click' &&
+    final showOneTime = (model.approveMode != 'click' ||
+            (isWindows && bind.isIncomingOnly())) &&
         model.verificationMethod != kUsePermanentPassword;
     return Container(
       margin: EdgeInsets.only(left: 20.0, right: 16, top: 13, bottom: 13),
@@ -401,7 +416,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    translate("Your Desktop"),
+                    isWindows && bind.isIncomingOnly()
+                        ? 'Intruvis Remote'
+                        : translate("Your Desktop"),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
@@ -412,7 +429,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           ),
           if (!isOutgoingOnly)
             Text(
-              translate("desk_tip"),
+              isWindows && bind.isIncomingOnly()
+                  ? 'Share your ID only with a trusted technician. You must approve each request on this device.'
+                  : translate("desk_tip"),
               overflow: TextOverflow.clip,
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -575,17 +594,22 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     if (bind.isIncomingOnly()) {
       final quitButtonText =
           bind.mainGetBuildinOption(key: kOptionQuitButtonText).trim();
+      final label = Text(quitButtonText.isEmpty ? translate('Quit') : quitButtonText);
+      if (isWindows) {
+        return SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: () => windowManager.close(),
+            icon: const Icon(Icons.stop_circle_outlined),
+            label: label,
+          ),
+        ).marginSymmetric(horizontal: 20, vertical: 12);
+      }
       return Align(
         alignment: Alignment.centerRight,
         child: OutlinedButton(
-          onPressed: () {
-            SystemNavigator.pop(); // Close the application
-            // https://github.com/flutter/flutter/issues/66631
-            if (isWindows) {
-              exit(0);
-            }
-          },
-          child: Text(quitButtonText.isEmpty ? translate('Quit') : quitButtonText),
+          onPressed: () => SystemNavigator.pop(),
+          child: label,
         ),
       ).marginAll(14);
     }
