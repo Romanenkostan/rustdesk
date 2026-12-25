@@ -878,7 +878,11 @@ def build_flutter_windows(version, features, skip_portable_pack):
     revision = os.getenv('INTRUVIS_REVISION', 'development')
     if revision != 'development' and (len(revision) != 40 or not all(c in '0123456789abcdef' for c in revision)):
         raise ValueError('Invalid Intruvis source revision')
-    system2(f'flutter build windows --release --dart-define=INTRUVIS_REVISION={revision}')
+    endpoint = os.getenv('INTRUVIS_SUPPORT_URL')
+    if endpoint and not re.fullmatch(r'https://[A-Za-z0-9.-]+(?::[0-9]+)?/[A-Za-z0-9._/-]*', endpoint):
+        raise ValueError('Invalid Intruvis HTTPS support endpoint')
+    support = f' --dart-define=INTRUVIS_SUPPORT_URL={endpoint}' if endpoint else ''
+    system2(f'flutter build windows --release --dart-define=INTRUVIS_REVISION={revision}{support}')
     os.chdir('..')
     shutil.copy2('target/release/deps/dylib_virtual_display.dll',
                  flutter_build_dir_2)

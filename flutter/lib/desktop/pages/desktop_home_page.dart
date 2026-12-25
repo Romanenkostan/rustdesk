@@ -5,6 +5,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common.dart';
+import 'package:flutter_hbb/common/formatter/id_formatter.dart';
 import 'package:flutter_hbb/common/widgets/animated_rotation_widget.dart';
 import 'package:flutter_hbb/common/widgets/custom_password.dart';
 import 'package:flutter_hbb/consts.dart';
@@ -12,9 +13,11 @@ import 'package:flutter_hbb/desktop/pages/connection_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';
 import 'package:flutter_hbb/desktop/widgets/update_progress.dart';
+import 'package:flutter_hbb/desktop/widgets/support_panel.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/server_model.dart';
 import 'package:flutter_hbb/models/state_model.dart';
+import 'package:flutter_hbb/models/support_request.dart';
 import 'package:flutter_hbb/utils/multi_window_manager.dart';
 import 'package:flutter_hbb/utils/platform_channel.dart';
 import 'package:get/get.dart';
@@ -35,6 +38,8 @@ const borderColor = Color(0xFF2F65BA);
 
 class _DesktopHomePageState extends State<DesktopHomePage>
     with AutomaticKeepAliveClientMixin, WidgetsBindingObserver {
+  // Keep the launch UUID across tab and widget recreation in the main isolate.
+  static final _request = SupportRequest(version: () => bind.mainGetVersion());
   final _leftPaneScrollController = ScrollController();
 
   @override
@@ -94,9 +99,22 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               )
             : loadLogo(),
       ),
-      buildTip(context),
-      if (!isOutgoingOnly) buildIDBoard(context),
-      if (!isOutgoingOnly) buildPasswordBoard(context),
+      if (isWindows && isIncomingOnly)
+        SupportPanel(
+          request: _request,
+          id: gFFI.serverModel.serverId,
+          password: gFFI.serverModel.serverPasswd,
+          about: () =>
+              DesktopTabPage.onAddSetting(initialPage: SettingsTabKey.about),
+          resize: () => WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && isInHomePage()) _updateWindowSize();
+          }),
+        )
+      else ...[
+        buildTip(context),
+        if (!isOutgoingOnly) buildIDBoard(context),
+        if (!isOutgoingOnly) buildPasswordBoard(context),
+      ],
       FutureBuilder<Widget>(
         future: Future.value(
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
@@ -120,6 +138,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       children.addAll([
         Divider(),
         OnlineStatusWidget(
+          onHostStatus: isWindows
+              ? (status) => unawaited(_request.update(
+                  status, trimID(gFFI.serverModel.serverId.text)))
+              : null,
           onSvcStatusChanged: () {
             if (isInHomePage()) {
               Future.delayed(Duration(milliseconds: 300), () {
@@ -129,6 +151,15 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           },
         ).marginOnly(bottom: 6, right: 6)
       ]);
+    }
+    if (isWindows && isIncomingOnly) {
+      return SizedBox(
+        width: 280,
+        child: SingleChildScrollView(
+          controller: _leftPaneScrollController,
+          child: Column(key: _childKey, children: children),
+        ),
+      );
     }
     final textColor = Theme.of(context).textTheme.titleLarge?.color;
     return ChangeNotifierProvider.value(

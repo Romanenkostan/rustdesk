@@ -22,10 +22,11 @@ import '../../models/platform_model.dart';
 import '../../desktop/widgets/material_mod_popup_menu.dart' as mod_menu;
 
 class OnlineStatusWidget extends StatefulWidget {
-  const OnlineStatusWidget({Key? key, this.onSvcStatusChanged})
+  const OnlineStatusWidget({Key? key, this.onSvcStatusChanged, this.onHostStatus})
       : super(key: key);
 
   final VoidCallback? onSvcStatusChanged;
+  final ValueChanged<Map<String, dynamic>>? onHostStatus;
 
   @override
   State<OnlineStatusWidget> createState() => _OnlineStatusWidgetState();
@@ -171,7 +172,9 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
     final status =
         jsonDecode(await bind.mainGetConnectStatus()) as Map<String, dynamic>;
     final statusNum = status['status_num'] as int;
-    if (statusNum == 0) {
+    if (mounted) widget.onHostStatus?.call(status);
+    if (statusNum == 0 ||
+        (widget.onHostStatus != null && statusNum == 1 && status['key_confirmed'] != true)) {
       stateGlobal.svcStatus.value = SvcStatus.connecting;
     } else if (statusNum == -1) {
       stateGlobal.svcStatus.value = SvcStatus.notReady;

@@ -86,6 +86,29 @@ pub fn blocked_command(arg: &str) -> bool {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn customer_approval_required() {
+        use hbb_common::{config, password_security as auth};
+        // Startup sets process-wide policy. Keep it out of the other tests.
+        const CHILD: &str = "INTRUVIS_APPROVAL_TEST";
+        if std::env::var_os(CHILD).is_some() {
+            super::initialize().unwrap();
+            *config::APP_NAME.write().unwrap() = format!("Intruvis-test-{}", std::process::id());
+            assert_eq!(auth::approve_mode(), auth::ApproveMode::Click);
+            assert!(auth::temporary_enabled());
+            assert!(!auth::permanent_enabled());
+            assert!(config::Config::is_disable_change_permanent_password());
+            assert_ne!(crate::get_builtin_option(super::keys::OPTION_ALLOW_LOGON_SCREEN_PASSWORD), "Y");
+            std::process::exit(42);
+        }
+        let result = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", "intruvis::tests::customer_approval_required"])
+            .env(CHILD, "1")
+            .status()
+            .unwrap();
+        assert_eq!(result.code(), Some(42));
+    }
+
+    #[test]
     fn portable_commands() {
         for arg in ["--elevate", "--run-as-system", "--portable-service"] {
             assert!(!super::blocked_command(arg));
