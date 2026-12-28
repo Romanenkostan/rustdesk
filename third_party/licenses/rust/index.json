@@ -1,0 +1,245 @@
+{
+  "alloc-stdlib 0.2.2": {
+    "files": [
+      "rust-alloc-no-stdlib-6032b6a9/LICENSE"
+    ],
+    "source": "https://github.com/dropbox/rust-alloc-no-stdlib/tree/6032b6a9b20e03737135c55a0270ccffcc1438ef"
+  },
+  "asn1-rs-impl 0.2.0": {
+    "files": [
+      "asn1-rs-a20e5f73/LICENSE-APACHE",
+      "asn1-rs-a20e5f73/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rusticata/asn1-rs/tree/a20e5f7319c896737ad0f2557037817b91ad854f"
+  },
+  "async-compression 0.4.32": {
+    "files": [
+      "async-compression-b79f66d4/LICENSE-APACHE",
+      "async-compression-b79f66d4/LICENSE-MIT"
+    ],
+    "source": "https://github.com/Nullus157/async-compression/tree/b79f66d40697ab7dadf791a416ab2ba15cccc3a3"
+  },
+  "clipboard-win 5.4.0": {
+    "files": [
+      "clipboard-win-d8cfd073/LICENSE"
+    ],
+    "source": "https://github.com/DoumanAsh/clipboard-win/tree/d8cfd073ad245697e0834ba85626f23376ce65f3"
+  },
+  "compression-codecs 0.4.31": {
+    "files": [
+      "async-compression-b79f66d4/LICENSE-APACHE",
+      "async-compression-b79f66d4/LICENSE-MIT"
+    ],
+    "source": "https://github.com/Nullus157/async-compression/tree/b79f66d40697ab7dadf791a416ab2ba15cccc3a3"
+  },
+  "compression-core 0.4.29": {
+    "files": [
+      "async-compression-44383cee/LICENSE-APACHE",
+      "async-compression-44383cee/LICENSE-MIT"
+    ],
+    "source": "https://github.com/Nullus157/async-compression/tree/44383cee94fec7276c0dc08dd73f8eb4a93b80ba"
+  },
+  "dart-sys 4.1.5": {
+    "files": [
+      "dart-sys-c9329430/LICENSE-APACHE-2.0.md",
+      "dart-sys-c9329430/LICENSE-MIT.md",
+      "dart-sys-c9329430/LICENSE.md"
+    ],
+    "source": "https://github.com/dart-sys/dart-sys/tree/c9329430a5a8e3828cf59600babe7896326c7c44"
+  },
+  "dasp 0.11.0": {
+    "files": [
+      "dasp-221b8103/LICENSE-APACHE",
+      "dasp-221b8103/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc"
+  },
+  "dasp_envelope 0.11.0": {
+    "files": [
+      "dasp-221b8103/LICENSE-APACHE",
+      "dasp-221b8103/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc"
+  },
+  "dasp_frame 0.11.0": {
+    "files": [
+      "dasp-221b8103/LICENSE-APACHE",
+      "dasp-221b8103/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc"
+  },
+  "dasp_interpolate 0.11.0": {
+    "files": [
+      "dasp-221b8103/LICENSE-APACHE",
+      "dasp-221b8103/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc"
+  },
+  "dasp_peak 0.11.0": {
+    "files": [
+      "dasp-221b8103/LICENSE-APACHE",
+      "dasp-221b8103/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc"
+  },
+  "dasp_ring_buffer 0.11.0": {
+    "files": [
+      "dasp-97c3bb9b/LICENSE-APACHE",
+      "dasp-97c3bb9b/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/97c3bb9b2363c0b46ac1633858bf1054fd02a980"
+  },
+  "dasp_rms 0.11.0": {
+    "files": [
+      "dasp-221b8103/LICENSE-APACHE",
+      "dasp-221b8103/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc"
+  },
+  "dasp_sample 0.11.0": {
+    "files": [
+      "sample-97c3bb9b/LICENSE-APACHE",
+      "sample-97c3bb9b/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/sample/tree/97c3bb9b2363c0b46ac1633858bf1054fd02a980"
+  },
+  "dasp_signal 0.11.0": {
+    "files": [
+      "dasp-221b8103/LICENSE-APACHE",
+      "dasp-221b8103/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc"
+  },
+  "dasp_slice 0.11.0": {
+    "files": [
+      "dasp-221b8103/LICENSE-APACHE",
+      "dasp-221b8103/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc"
+  },
+  "dasp_window 0.11.1": {
+    "files": [
+      "dasp-e4d53532/LICENSE-APACHE",
+      "dasp-e4d53532/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustaudio/dasp/tree/e4d535324f8b6c83d16c4f006a9ba3f07f3f147d"
+  },
+  "dlopen_derive 0.1.4": {
+    "files": [
+      "rust-dlopen-f9fed716/LICENSE"
+    ],
+    "source": "https://github.com/szymonwieloch/rust-dlopen/tree/f9fed7168dfdcfd682a6c409595d4e2430b2dd2d"
+  },
+  "error-code 3.2.0": {
+    "files": [
+      "error-code-d3d73458/LICENSE"
+    ],
+    "source": "https://github.com/DoumanAsh/error-code/tree/d3d734587b06a1259fe8d2d7cafcd436e801975a"
+  },
+  "flutter_rust_bridge 1.80.1": {
+    "files": [
+      "flutter_rust_bridge-9904bc6c/LICENSE"
+    ],
+    "source": "https://github.com/fzyzcjy/flutter_rust_bridge/tree/9904bc6ce4a9433c035141d931f7bc69c83655ab"
+  },
+  "flutter_rust_bridge_macros 1.82.6": {
+    "files": [
+      "flutter_rust_bridge-1a5b35a4/LICENSE"
+    ],
+    "source": "https://github.com/fzyzcjy/flutter_rust_bridge/tree/1a5b35a45b7ddca36abfa2294174fc26e1806b36"
+  },
+  "fon 0.6.0": {
+    "files": [
+      "fon-0da249a6/LICENSE_APACHE_2_0.txt",
+      "fon-0da249a6/LICENSE_BOOST_1_0.txt",
+      "fon-0da249a6/LICENSE_MIT.txt"
+    ],
+    "source": "https://github.com/ardaku/fon/tree/0da249a64100e3eb8574aafa4308e938f1660285"
+  },
+  "memalloc 0.1.0": {
+    "copyright": "Copyright (c) Jonathan Reem",
+    "source": "MIT, as declared in the crate manifest. The crate and its repository contain no licence file."
+  },
+  "native-windows-gui 1.0.13": {
+    "files": [
+      "native-windows-gui-a6c96e8d/LICENSE"
+    ],
+    "source": "https://github.com/gabdube/native-windows-gui/tree/a6c96e8de5d01fe7bb566d737622dfead3cd1aed"
+  },
+  "nokhwa-bindings-linux 0.1.1": {
+    "files": [
+      "nokhwa/LICENSE"
+    ],
+    "source": "https://github.com/rustdesk-org/nokhwa.git?branch=fix_from_raw_parts#f149b074d081004920495f04444503a2379ca795"
+  },
+  "nokhwa-bindings-macos 0.2.2": {
+    "files": [
+      "nokhwa/LICENSE"
+    ],
+    "source": "https://github.com/rustdesk-org/nokhwa.git?branch=fix_from_raw_parts#f149b074d081004920495f04444503a2379ca795"
+  },
+  "nokhwa-bindings-windows 0.4.2": {
+    "files": [
+      "nokhwa/LICENSE"
+    ],
+    "source": "https://github.com/rustdesk-org/nokhwa.git?branch=fix_from_raw_parts#f149b074d081004920495f04444503a2379ca795"
+  },
+  "nokhwa-core 0.1.5": {
+    "files": [
+      "nokhwa/LICENSE"
+    ],
+    "source": "https://github.com/rustdesk-org/nokhwa.git?branch=fix_from_raw_parts#f149b074d081004920495f04444503a2379ca795"
+  },
+  "qrcodegen 1.8.0": {
+    "copyright": "Copyright (c) Project Nayuki. (MIT License)\nhttps://www.nayuki.io/page/qr-code-generator-library",
+    "source": "MIT, as declared in the crate manifest. The crate and its repository contain no licence file."
+  },
+  "repng 0.2.2": {
+    "copyright": "Copyright (c) Ram Kaniyur",
+    "source": "MIT, as declared in the crate manifest. The crate and its repository contain no licence file."
+  },
+  "serial 0.4.0": {
+    "files": [
+      "serial-rs-cb28b143/LICENSE"
+    ],
+    "source": "https://github.com/dcuddeback/serial-rs/tree/cb28b1439a5653f1777ad11d85d37f2c8074259b"
+  },
+  "stunclient 0.4.1": {
+    "copyright": "Copyright (c) Vitaly \"_Vi\" Shukela",
+    "source": "MIT, as declared in the crate manifest. The crate and its repository contain no licence file."
+  },
+  "webm 1.1.0": {
+    "files": [
+      "mpl-2.0/LICENSE"
+    ],
+    "source": "MPL-2.0, as declared in the crate manifest"
+  },
+  "webm-sys 1.0.4": {
+    "files": [
+      "mpl-2.0/LICENSE"
+    ],
+    "source": "MPL-2.0, as declared in the crate manifest"
+  },
+  "webrtc 0.13.0": {
+    "files": [
+      "webrtc/LICENSE-APACHE",
+      "webrtc/LICENSE-MIT"
+    ],
+    "source": "https://github.com/rustdesk-org/webrtc?rev=e4e17990ea8342192d7164d3a8cadc48ef083d5b#e4e17990ea8342192d7164d3a8cadc48ef083d5b"
+  },
+  "yasna 0.5.2": {
+    "files": [
+      "yasna.rs-75bf3a81/LICENSE-APACHE",
+      "yasna.rs-75bf3a81/LICENSE-MIT"
+    ],
+    "source": "https://github.com/qnighy/yasna.rs/tree/75bf3a81a028d0f7ab6273b784ed7fcbc1233ca8"
+  },
+  "zune-inflate 0.2.54": {
+    "files": [
+      "zune-image-c9c46325/LICENSE-APACHE",
+      "zune-image-c9c46325/LICENSE-MIT",
+      "zune-image-c9c46325/LICENSE-ZLIB"
+    ],
+    "source": "https://github.com/etemesi254/zune-image/tree/c9c46325a7621b1c79086ca4acc7b8ce5f3752d4"
+  }
+}

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24 and 2026-12-25. See NOTICE.md.
 
 import os
 import glob

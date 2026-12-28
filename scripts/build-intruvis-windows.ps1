@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Intruvis Systems Inc.
+# SPDX-License-Identifier: AGPL-3.0-only
+
 param([switch]$Release)
 $ErrorActionPreference = 'Stop'
 $stage = $null
@@ -25,6 +28,7 @@ try {
     Copy-Item "$runner/data" $stage.FullName -Recurse
     Copy-Item "$runner/*.dll","$runner/$name",'LICENCE' $stage.FullName
     $notices = New-Item -ItemType Directory -Path "$stage/licenses"
+    Copy-Item 'NOTICE.md','flutter/assets/third_party_notices.txt' $notices.FullName
     $flutter = Split-Path (Get-Command flutter).Source
     Copy-Item "$flutter/cache/artifacts/engine/windows-x64-release/license.windows_flutter.md" $notices.FullName
     foreach ($lib in 'amd-amf','aom','ffmpeg','ffnvcodec','libjpeg-turbo','libvpx','libyuv','mfx-dispatch','opus') {

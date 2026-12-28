@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24 and 2026-12-27. See NOTICE.md.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -13,6 +14,7 @@ import 'package:flutter_hbb/desktop/pages/desktop_home_page.dart';
 import 'package:flutter_hbb/common/widgets/keyboard_shortcuts/page_body.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_keyboard_shortcuts_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';
+import 'package:flutter_hbb/desktop/widgets/legal_notices.dart';
 import 'package:flutter_hbb/desktop/widgets/remote_toolbar.dart';
 import 'package:flutter_hbb/mobile/widgets/dialog.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
@@ -2673,6 +2675,7 @@ class _AboutState extends State<_About> {
                       .marginSymmetric(vertical: 4.0)),
               if (isWindows) ...[
                 const Text('Intruvis Systems Inc. - Based on RustDesk'),
+                const LegalNotices(),
                 TextButton(
                   onPressed: () => launchUrlString(
                       'https://www.gnu.org/licenses/agpl-3.0.html'),
@@ -2685,8 +2688,7 @@ class _AboutState extends State<_About> {
                   child: const Text('Source code - $revision'),
                 ),
                 TextButton(
-                  onPressed: () => showLicensePage(
-                      context: context, applicationName: 'Intruvis Remote'),
+                  onPressed: () => showThirdPartyLicenses(context),
                   child: const Text('Third-party licenses'),
                 ),
               ] else

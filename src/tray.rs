@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24. See NOTICE.md.
 use crate::client::translate;
 #[cfg(windows)]
 use crate::ipc::Data;

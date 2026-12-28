@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24. See NOTICE.md.
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/consts.dart';

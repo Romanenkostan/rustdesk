@@ -1,3 +1,20 @@
+# Intruvis Remote
+
+> [!IMPORTANT]
+> **Intruvis Remote is an independent, modified version of [RustDesk](https://github.com/rustdesk/rustdesk).**
+> Intruvis Systems Inc. has modified it since 24 December 2026. It is not produced, endorsed or supported by RustDesk or Purslane Tech Pte. Ltd. Please do not send Intruvis Remote questions to the RustDesk project.
+
+Intruvis Remote is a portable Windows x64 application. Intruvis customers run it to receive remote assistance, and they approve each session. It only accepts incoming connections, through the Intruvis server.
+
+- **Changes and dates:** [NOTICE.md](NOTICE.md)
+- **Licence:** [GNU Affero General Public License v3](LICENCE), with no warranty. RustDesk is Copyright (C) Purslane Tech Pte. Ltd. and contributors. Modifications are Copyright (C) 2026 Intruvis Systems Inc.
+- **Third-party components:** [notices](flutter/assets/third_party_notices.txt)
+- **Source and building:** [corresponding source](docs/corresponding-source.md), free of charge, and [Windows build](docs/windows-build.md)
+
+The upstream RustDesk README follows, unchanged. Its downloads, links and support channels are for RustDesk, not Intruvis Remote.
+
+---
+
 <p align="center">
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •

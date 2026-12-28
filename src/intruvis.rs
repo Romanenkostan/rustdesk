@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Intruvis Systems Inc.
+// SPDX-License-Identifier: AGPL-3.0-only
+
 use base::config::keys;
 use hbb_common::{anyhow::ensure, config, ResultType};
 

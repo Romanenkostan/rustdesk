@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24. See NOTICE.md.
 use native_windows_gui as nwg;
 use nwg::NativeUi;
 use std::cell::RefCell;

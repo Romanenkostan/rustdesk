@@ -1,3 +1,4 @@
+# Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24. See NOTICE.md.
 # Project-level configuration.
 cmake_minimum_required(VERSION 3.14)
 project(rustdesk LANGUAGES CXX)

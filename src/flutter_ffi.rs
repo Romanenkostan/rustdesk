@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24. See NOTICE.md.
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 use crate::{
     keyboard::input_source::{change_input_source, get_cur_session_input_source},

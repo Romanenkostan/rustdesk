@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24. See NOTICE.md.
 #include <windows.h>
 #include <wtsapi32.h>
 #include <tlhelp32.h>

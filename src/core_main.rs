@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24. See NOTICE.md.
 #[cfg(target_os = "windows")]
 use crate::client::translate;
 #[cfg(not(debug_assertions))]

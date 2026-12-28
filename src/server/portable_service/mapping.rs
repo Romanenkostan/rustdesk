@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-24. See NOTICE.md.
 use super::is_valid_portable_service_shmem_name;
 use crate::platform::windows::{current_process_user_sid_string, wide_string};
 use hbb_common::{anyhow::Context, bail, log, ResultType};

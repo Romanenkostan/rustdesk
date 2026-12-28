@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Intruvis Systems Inc.
+// SPDX-License-Identifier: AGPL-3.0-only
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common/formatter/id_formatter.dart';

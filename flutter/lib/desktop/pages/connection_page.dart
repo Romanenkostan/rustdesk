@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-25. See NOTICE.md.
 // main window right pane
 
 import 'dart:async';

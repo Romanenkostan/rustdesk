@@ -14,8 +14,9 @@ The script checks the SHA-256 of the engine from the working installation.
 
 Use the matching pre-generated native bindings from the trusted build workspace
 (bridge SDK Flutter 3.22.3, flutter_rust_bridge_codegen 1.80.1). The three files
-checked by the script are ignored by Git. A fresh checkout needs these inputs
-and the custom engine before it can reproduce this local build. No bridge
+checked by the script are ignored by Git. For a fresh checkout,
+[corresponding-source.md](corresponding-source.md) explains how to generate them
+and get the custom engine. No bridge
 generation or SDK upgrade is performed. Keep the Flutter package cache and
 existing dependencies available. Run from PowerShell in the repository root.
 
@@ -63,30 +64,17 @@ Build with `.\scripts\build-intruvis-windows.ps1 -Release` from a clean, reviewe
 commit. Release mode uses Brotli level 11 and embeds the full Git revision in
 About. Before distribution verify that the link to
 https://github.com/Romanenkostan/rustdesk/tree/<revision> is publicly accessible.
-Keep the exact commit, submodule sources, patches, dependency sources, engine
-source and build scripts, bridge inputs and generation instructions available.
-Record the final distributed SHA-256, revision, toolchain, engine and dependency
-versions together. Publish corresponding source alongside the download and
-provide a prominent source offer to remote users, including technicians who
-cannot see the host's About screen. Recheck hashes after signing. Packaging
-timestamps mean rebuilds need not be byte-identical.
+Record the SHA-256 of the distributed file, and check it again after signing.
 
-Preserve the [AGPLv3](../LICENCE), existing copyrights, modification notices
-and dates. Review sections 5, 6 and 13 for the distribution and network use.
-Keep this fork independent of QB2. No RustDesk endorsement is implied.
+Next to the download, link to that revision and to the [AGPLv3](../LICENCE). Keep the
+source available for as long as the program is offered, and give technicians the same
+link, since they cannot see the host's About screen. If a third-party source listed in
+[corresponding-source.md](corresponding-source.md) disappears, publish a copy.
 
-Before shipping, inventory the actual linked Rust crates, Flutter plugins,
-engine modifications and native libraries. Retain required license texts,
-copyrights, notices, source offers and corresponding sources. Flutter's notices
-and the packaged vcpkg copyright files are a starting point, not a complete
-license audit. Review these items separately.
+Preserve existing copyrights, modification notices and dates, and add new dates to
+[NOTICE.md](../NOTICE.md). After changing dependencies or NOTICE.md, run
+`python scripts/generate-third-party-notices.py` to update the notices in About.
 
-- The Windows [FFmpeg overlay](../res/vcpkg/ffmpeg/portfile.cmake) enables GPL
-  code. Confirm the precise linked configuration, license versions, source
-  obligations and compatibility against [FFmpeg's guidance](https://ffmpeg.org/legal.html).
-- Review H.264 and HEVC patent licensing and the redistribution terms for
-  NVIDIA, AMD AMF and Intel media interfaces. Check the custom Flutter engine,
-  virtual display library and any Microsoft redistributables separately.
-- External printer and virtual display driver downloads from upstream CI are
-  excluded. Review rights and signing before adding any driver or optional
-  binary. Do not bundle proprietary Pro components.
+Do not add printer drivers, virtual display drivers or proprietary Pro components
+without reviewing their terms. H.264 and HEVC patents are separate from copyright
+licences. Keep this fork independent of QB2. No RustDesk endorsement is implied.
