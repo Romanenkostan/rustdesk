@@ -46,7 +46,7 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
     Get.put<DesktopTabController>(tabController);
     tabController.add(TabInfo(
         key: kTabLabelHomePage,
-        label: kTabLabelHomePage,
+        label: isWindows && bind.isIncomingOnly() ? 'Intruvis Remote' : kTabLabelHomePage,
         selectedIcon: Icons.home_sharp,
         unselectedIcon: Icons.home_outlined,
         closable: false,
@@ -96,6 +96,9 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
         child: Scaffold(
             backgroundColor: Theme.of(context).colorScheme.background,
             body: DesktopTab(
+              selectedBorderColor: isWindows && bind.isIncomingOnly()
+                  ? const Color(0xFFE86500)
+                  : null,
               controller: tabController,
               tail: Offstage(
                 offstage: bind.isIncomingOnly() || bind.isDisableSettings(),

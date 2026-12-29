@@ -41,7 +41,9 @@ void main() {
     }
 
     final app = session(handler);
+    expect(app.message, 'Starting Intruvis Remote.');
     await app.update({...ready, 'key_confirmed': false}, id);
+    expect(app.message, 'Establishing connection to support server.');
     await app.update({...ready, 'status_num': 0}, id);
     await app.update(ready, 'Generating ...');
     expect(requests, isEmpty);
@@ -49,6 +51,9 @@ void main() {
         [app.update(ready, id), app.update(ready, id), app.retry()]);
     expect(app.state, NotificationState.sent);
     await app.update({...ready, 'status_num': -1}, id);
+    expect(app.message, 'Connection interrupted. Reconnecting.');
+    await app.update({...ready, 'status_num': -2}, id);
+    expect(app.message, 'Attempting secure alternative connection.');
     await app.update(ready, id);
     await app.retry();
     final request = requests.single;
@@ -138,7 +143,7 @@ void main() {
                         resize: () {}))))));
     await app.update(ready, id);
     await tester.pump();
-    expect(find.text('Unable to notify your technician'), findsOneWidget);
+    expect(find.text('Unable to notify your technician.'), findsOneWidget);
     password.text = 'rotated';
     await tester.pump();
     await tester.tap(find.byTooltip('Copy ID'));
@@ -148,7 +153,7 @@ void main() {
     expect(copied, [id, 'rotated']);
     await tester.tap(find.text('Retry notification'));
     await tester.pumpAndSettle();
-    expect(find.text('Support request sent'), findsOneWidget);
+    expect(find.text('Technician notified. Awaiting connection.'), findsOneWidget);
     expect(calls, 2);
     await tester.pumpWidget(const SizedBox());
     device.dispose();
@@ -175,9 +180,14 @@ void main() {
     expect(find.text('temporary'), findsNothing);
     final result = app.update(ready, id);
     await tester.pump();
-    expect(find.text('Notifying your technician'), findsOneWidget);
+    expect(find.text('Notifying your technician.'), findsOneWidget);
+    await app.update({...ready, 'status_num': 0}, id);
     await tester.pump(const Duration(seconds: 2));
     await result;
+    await tester.pump();
+    expect(find.text('temporary'), findsNothing);
+    expect(find.text('Retry notification'), findsNothing);
+    await app.update(ready, id);
     await tester.pump();
     expect(find.text('Retry notification'), findsOneWidget);
     expect(find.text('temporary'), findsOneWidget);
@@ -187,7 +197,7 @@ void main() {
     expect(find.text('temporary'), findsNothing);
     await app.update({...ready, 'video_conn_count': 1}, id);
     await tester.pump();
-    expect(find.text('Remote assistance in progress'), findsOneWidget);
+    expect(find.text('Remote assistance in progress.'), findsOneWidget);
     expect(find.text('Retry notification'), findsNothing);
     pending.complete(http.Response('', 503));
     await tester.pumpWidget(const SizedBox());

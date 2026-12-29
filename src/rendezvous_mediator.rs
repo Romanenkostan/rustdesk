@@ -385,6 +385,10 @@ impl RendezvousMediator {
                                 // An existing connection was forcibly closed by the remote host. (os error 10054): also happens for UDP
                                 *timeout.write().unwrap() = FAST_RETRY_TIMEOUT;
                             }
+                            #[cfg(all(windows, feature = "flutter"))]
+                            if !SHOULD_EXIT.load(Ordering::SeqCst) {
+                                crate::intruvis::switch_transport();
+                            }
                             log::error!("{err}");
                         }
                         // SHOULD_EXIT here is to ensure once one exits, the others also exit.
@@ -520,6 +524,10 @@ impl RendezvousMediator {
                             fails += 1;
                             if fails >= MAX_FAILS2 {
                                 Config::update_latency(&host, -1);
+                                #[cfg(all(windows, feature = "flutter"))]
+                                if fails == MAX_FAILS2 {
+                                    bail!("Native registration timed out");
+                                }
                                 old_latency = 0;
                                 if last_dns_check.elapsed().as_millis() as i64 > DNS_INTERVAL {
                                     // in some case of network reconnect (dial IP network),
@@ -771,6 +779,9 @@ impl RendezvousMediator {
             secure,
         );
 
+        #[cfg(all(windows, feature = "flutter"))]
+        let mut socket = crate::intruvis::relay_socket(self.host.clone()).await?;
+        #[cfg(not(all(windows, feature = "flutter")))]
         let mut socket = connect_tcp(&*self.host, CONNECT_TIMEOUT).await?;
         // A relay response carrying an answer carries this machine's ICE candidates with it, so
         // that half goes out only on an encrypted channel. A server that does not complete the

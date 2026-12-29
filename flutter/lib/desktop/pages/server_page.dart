@@ -1,3 +1,4 @@
+// Modified by Intruvis Systems Inc. for Intruvis Remote on 2026-12-28. See NOTICE.md.
 // original cm window in Sciter version.
 
 import 'dart:async';
@@ -21,6 +22,10 @@ import '../../common/widgets/chat_page.dart';
 import '../../models/file_model.dart';
 import '../../models/platform_model.dart';
 import '../../models/server_model.dart';
+
+bool get _support => isWindows && bind.isIncomingOnly();
+const _navy = Color(0xFF1B2757);
+const _orange = Color(0xFFE86500);
 
 /// Set only by this window's own close control, and only once the user has confirmed. Any other
 /// way the window can go - a session logout closing every window, the window manager, a native
@@ -204,7 +209,7 @@ class ConnectionManagerState extends State<ConnectionManager>
               showClose: true,
               onWindowCloseButton: handleWindowCloseButton,
               controller: serverModel.tabController,
-              selectedBorderColor: MyTheme.accent,
+              selectedBorderColor: _support ? _orange : MyTheme.accent,
               maxLabelWidth: 100,
               tail: null, //buildScrollJumper(),
               tabBuilder: (key, icon, label, themeConf) {
@@ -462,8 +467,8 @@ class _CmHeaderState extends State<_CmHeader>
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            Color(0xff00bfe1),
-            Color(0xff0071ff),
+            _support ? _navy : Color(0xff00bfe1),
+            _support ? _navy : Color(0xff0071ff),
           ],
         ),
       ),
@@ -536,8 +541,8 @@ class _CmHeaderState extends State<_CmHeader>
                       client.authorized
                           ? client.disconnected
                               ? translate("Disconnected")
-                              : translate("Connected")
-                          : "${translate("Request access to your device")}...",
+                              : _support ? 'Remote assistance in progress.' : translate("Connected")
+                          : _support ? 'Incoming assistance request.' : "${translate("Request access to your device")}...",
                       style: TextStyle(color: Colors.white),
                     ).marginOnly(right: 8.0),
                     if (client.authorized)
@@ -633,7 +638,7 @@ class _PrivilegeBoardState extends State<_PrivilegeBoard> {
       child: Container(
         decoration: BoxDecoration(
           color: enabled
-              ? (canModify ? MyTheme.accent : MyTheme.accent.withOpacity(0.6))
+              ? (_support ? _navy : MyTheme.accent).withOpacity(canModify ? 1 : 0.6)
               : Colors.grey[700],
           borderRadius: BorderRadius.circular(10.0),
         ),
@@ -1020,7 +1025,7 @@ class _CmControlPanel extends StatelessWidget {
           offstage: !showElevation,
           child: buildButton(
             context,
-            color: MyTheme.accent,
+            color: _support ? _navy : MyTheme.accent,
             onClick: () {
               handleElevate(context);
               windowManager.minimize();
@@ -1038,7 +1043,7 @@ class _CmControlPanel extends StatelessWidget {
           children: [
             Expanded(
               child: buildButton(context,
-                  color: Colors.redAccent,
+                  color: _support ? _navy : Colors.redAccent,
                   onClick: handleDisconnect,
                   text: 'Disconnect',
                   icon: Icon(
@@ -1083,12 +1088,12 @@ class _CmControlPanel extends StatelessWidget {
       children: [
         Offstage(
           offstage: !showElevation || !showAccept,
-          child: buildButton(context, color: Colors.green[700], onClick: () {
+          child: buildButton(context, color: _support ? _orange : Colors.green[700], onClick: () {
             handleAccept(context);
             handleElevate(context);
             windowManager.minimize();
           },
-              text: 'Accept and Elevate',
+              text: _support ? 'Approve with elevation' : 'Accept and Elevate',
               icon: Icon(
                 Icons.security_rounded,
                 color: Colors.white,
@@ -1106,12 +1111,12 @@ class _CmControlPanel extends StatelessWidget {
                   children: [
                     buildButton(
                       context,
-                      color: MyTheme.accent,
+                      color: _support ? _navy : MyTheme.accent,
                       onClick: () {
                         handleAccept(context);
                         windowManager.minimize();
                       },
-                      text: 'Accept',
+                      text: _support ? 'Approve' : 'Accept',
                       textColor: Colors.white,
                     ),
                   ],
@@ -1121,9 +1126,9 @@ class _CmControlPanel extends StatelessWidget {
               child: buildButton(
                 context,
                 color: Colors.transparent,
-                border: Border.all(color: Colors.grey),
+                border: Border.all(color: _support ? _orange : Colors.grey),
                 onClick: handleDisconnect,
-                text: 'Cancel',
+                text: _support ? 'Deny' : 'Cancel',
                 textColor: null,
               ),
             ),

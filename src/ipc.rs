@@ -958,6 +958,8 @@ async fn handle(data: Data, stream: &mut Connection) {
         }
         Data::OnlineStatus(_) => {
             let x = config::get_online_state();
+            #[cfg(all(windows, feature = "flutter"))]
+            let x = if x <= 0 && config::use_ws() { -2 } else { x };
             let confirmed = Config::get_key_confirmed();
             allow_err!(stream.send(&Data::OnlineStatus(Some((x, confirmed)))).await);
         }

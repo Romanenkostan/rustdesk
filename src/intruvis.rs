@@ -21,6 +21,8 @@ pub fn initialize() -> ResultType<()> {
                 (keys::OPTION_CUSTOM_RENDEZVOUS_SERVER, HOST),
                 (keys::OPTION_RELAY_SERVER, HOST),
                 (keys::OPTION_KEY, PUBLIC_KEY),
+                (keys::OPTION_ALLOW_WEBSOCKET, "N"),
+                (keys::OPTION_ALLOW_INSECURE_TLS_FALLBACK, "N"),
                 (keys::OPTION_APPROVE_MODE, "click"),
                 (keys::OPTION_VERIFICATION_METHOD, "use-temporary-password"),
                 (keys::OPTION_ENABLE_TRUSTED_DEVICES, "N"),
@@ -57,6 +59,47 @@ pub fn initialize() -> ResultType<()> {
             .extend(pairs.iter().map(|&(k, v)| (k.to_owned(), v.to_owned())));
     }
     Ok(())
+}
+
+pub fn switch_transport() {
+    let fallback = !config::use_ws();
+    let mut options = config::OVERWRITE_SETTINGS.write().unwrap();
+    if fallback {
+        // check_ws derives the TLS scheme from the API URL.
+        options.insert(keys::OPTION_API_SERVER.into(), format!("https://{HOST}"));
+        options.insert(keys::OPTION_WEBSOCKET_PORT.into(), "443".into());
+    } else {
+        options.remove(keys::OPTION_API_SERVER);
+        options.remove(keys::OPTION_WEBSOCKET_PORT);
+    }
+    options.insert(
+        keys::OPTION_ALLOW_WEBSOCKET.into(),
+        if fallback { "Y" } else { "N" }.into(),
+    );
+}
+
+pub async fn relay_socket(target: String) -> ResultType<hbb_common::Stream> {
+    use hbb_common::{socket_client, websocket::WsFramedStream, Stream};
+
+    let route = if target == format!("{HOST}:{}", config::RENDEZVOUS_PORT) {
+        "id"
+    } else {
+        ensure!(
+            target == format!("{HOST}:{}", config::RELAY_PORT),
+            "Unexpected Intruvis relay endpoint"
+        );
+        "relay"
+    };
+    if !config::use_ws() {
+        match socket_client::connect_tcp(target, config::CONNECT_TIMEOUT).await {
+            Ok(stream) => return Ok(stream),
+            Err(err) => hbb_common::log::trace!("Native relay socket unavailable: {err}"),
+        }
+    }
+    let url = format!("wss://{HOST}:443/ws/{route}");
+    Ok(Stream::WebSocket(
+        WsFramedStream::new(url, None, config::CONNECT_TIMEOUT).await?,
+    ))
 }
 
 pub fn blocked_command(arg: &str) -> bool {
@@ -101,6 +144,14 @@ mod tests {
             assert!(!auth::permanent_enabled());
             assert!(config::Config::is_disable_change_permanent_password());
             assert_ne!(crate::get_builtin_option(super::keys::OPTION_ALLOW_LOGON_SCREEN_PASSWORD), "Y");
+            let ws = hbb_common::websocket::check_ws;
+            assert!(!config::use_ws());
+            super::switch_transport();
+            assert!(!config::allow_insecure_tls_fallback());
+            assert_eq!(ws("remote.intruvis.com:21116"), "wss://remote.intruvis.com:443/ws/id");
+            assert_eq!(ws("remote.intruvis.com:21117"), "wss://remote.intruvis.com:443/ws/relay");
+            super::switch_transport();
+            assert!(!config::use_ws());
             std::process::exit(42);
         }
         let result = std::process::Command::new(std::env::current_exe().unwrap())

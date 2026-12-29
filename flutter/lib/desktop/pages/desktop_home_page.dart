@@ -137,7 +137,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     ];
     if (isIncomingOnly) {
       children.addAll([
-        Divider(),
+        if (!isWindows) Divider(),
         OnlineStatusWidget(
           onHostStatus: isWindows
               ? (status) => unawaited(_request.update(
@@ -158,7 +158,17 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         width: 280,
         child: SingleChildScrollView(
           controller: _leftPaneScrollController,
-          child: Column(key: _childKey, children: children),
+          child: Theme(
+            data: Theme.of(context).copyWith(
+              colorScheme: Theme.of(context).colorScheme.copyWith(
+                primary: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.white
+                    : const Color(0xFF1B2757),
+                secondary: const Color(0xFFE86500),
+              ),
+            ),
+            child: Column(key: _childKey, children: children),
+          ),
         ),
       );
     }

@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Intruvis Systems Inc.
 # SPDX-License-Identifier: AGPL-3.0-only
 
-param([switch]$Release)
+param([switch]$Release, [switch]$TestBuild)
 $ErrorActionPreference = 'Stop'
 $stage = $null
 $previous = $env:INTRUVIS_REVISION
@@ -58,6 +58,7 @@ try {
         if ($LASTEXITCODE -or !($header -match 'IMAGE_FILE_MACHINE_AMD64')) { throw "Invalid x64 binary $file" }
     }
     New-Item -ItemType Directory -Force dist | Out-Null
+    if ($TestBuild) { $name = 'Intruvis-Remote-test.exe' }
     Copy-Item $packer "dist/$name" -Force
     Write-Output "Source revision $env:INTRUVIS_REVISION"
     Get-FileHash "dist/$name" | Format-List

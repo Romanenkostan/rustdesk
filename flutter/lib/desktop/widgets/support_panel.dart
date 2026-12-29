@@ -34,7 +34,7 @@ class _SupportPanelState extends State<SupportPanel> {
   void initState() {
     super.initState();
     widget.request.addListener(_changed);
-    expanded = failed = widget.request.state == NotificationState.failed;
+    expanded = failed = widget.request.needsDetails;
   }
 
   @override
@@ -44,7 +44,7 @@ class _SupportPanelState extends State<SupportPanel> {
   }
 
   void _changed() {
-    final failure = widget.request.state == NotificationState.failed;
+    final failure = widget.request.needsDetails;
     if (failure && !failed) expanded = true;
     failed = failure;
     setState(() {});
@@ -88,49 +88,35 @@ class _SupportPanelState extends State<SupportPanel> {
   @override
   Widget build(BuildContext context) {
     final request = widget.request;
-    final status = request.active
-        ? 'Remote assistance in progress'
-        : !request.ready
-            ? 'Connecting to support server'
-            : switch (request.state) {
-                NotificationState.waiting => 'Connecting to support server',
-                NotificationState.sending => 'Notifying your technician',
-                NotificationState.sent => 'Support request sent',
-                NotificationState.failed => 'Unable to notify your technician',
-              };
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Column(children: [
-        Text(
-            request.active
-                ? 'Remote assistance in progress'
-                : 'Waiting for your technician',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.bold)),
-        const SizedBox(height: 10),
-        if (!request.active)
-          Semantics(
-            liveRegion: true,
-            child: Text(status,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: failed
-                        ? theme.colorScheme.error
-                        : theme.colorScheme.primary)),
-          ),
+        Icon(
+          failed ? Icons.info_outline : request.ready || request.active
+              ? Icons.verified_user_outlined : Icons.sync,
+          color: const Color(0xFFE86500),
+        ),
+        const SizedBox(height: 8),
+        Semantics(
+          liveRegion: true,
+          child: Text(request.message,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.brightness == Brightness.dark
+                      ? Colors.white : const Color(0xFF1B2757),
+                  fontWeight: FontWeight.bold)),
+        ),
         const SizedBox(height: 8),
         Text(
             request.active
                 ? 'Keep this window open. End assistance to disconnect.'
                 : 'Keep this window open. Only approve a request from a technician you trust.',
             textAlign: TextAlign.center),
-        if (failed && !request.active) ...[
+        if (failed) ...[
           const SizedBox(height: 8),
           const Text(
-              'You can give your ID and temporary password directly to your technician.',
+              'Give your ID and temporary password only to your trusted technician.',
               textAlign: TextAlign.center),
           OutlinedButton(
               onPressed: request.ready ? request.retry : null,
